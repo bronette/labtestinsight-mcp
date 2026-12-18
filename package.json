@@ -1,0 +1,52 @@
+{
+  "name": "labtestinsight-mcp",
+  "version": "1.0.0",
+  "description": "Read-only MCP server for the LabTestInsight Direct-to-Consumer Lab Test Cash Price Index (59+ self-pay Quest/Labcorp tests, mandatory per-order fees, multi-test cart math).",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "labtestinsight-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "server.json",
+    "smithery.yaml"
+  ],
+  "scripts": {
+    "build": "tsc && chmod +x dist/index.js",
+    "prepare": "npm run build",
+    "start": "node dist/index.js",
+    "test": "node --test test/tools.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "lab-tests",
+    "blood-test",
+    "healthcare-pricing",
+    "price-transparency",
+    "quest-diagnostics",
+    "labcorp",
+    "labtestinsight"
+  ],
+  "author": "Kevin Brunette <kevin@labtestinsight.com>",
+  "license": "MIT",
+  "homepage": "https://labtestinsight.com/price-index/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bronette/labtestinsight-mcp.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}

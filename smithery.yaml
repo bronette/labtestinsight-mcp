@@ -1,0 +1,13 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties: {}
+  commandFunction: |-
+    () => ({
+      command: "node",
+      args: ["dist/index.js"]
+    })
+build:
+  dockerfile: Dockerfile
+  dockerBuildPath: .

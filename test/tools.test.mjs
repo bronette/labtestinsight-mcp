@@ -10,7 +10,7 @@ import {
   searchLabTests,
 } from "../dist/tools.js";
 
-const LOCAL_JSON = resolve(import.meta.dirname, "../../../sites/labtestinsight.com/api/price-index.json");
+const LOCAL_JSON = resolve(import.meta.dirname, "fixtures/price-index.json");
 
 test("searchLabTests matches synonyms and ranks exact slugs first", async () => {
   const client = new PriceIndexClient(LOCAL_JSON);

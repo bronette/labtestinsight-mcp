@@ -1,5 +1,7 @@
 # LabTestInsight MCP Server (`labtestinsight-mcp`)
 
+[![LabTestInsight MCP server](https://glama.ai/mcp/servers/bronette/labtestinsight-mcp/badges/score.svg)](https://glama.ai/mcp/servers/bronette/labtestinsight-mcp)
+
 A free, open, read-only [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server for comparing direct-to-consumer **self-pay Quest Diagnostics and Labcorp blood test cash prices** — with mandatory per-order draw/physician fees included at checkout.
 
 Powered by the public CC BY 4.0 [LabTestInsight Price Index JSON API](https://labtestinsight.com/api/price-index.json) (59+ self-pay lab tests, 300+ verified price records, 15 direct-pay providers).
@@ -79,6 +81,13 @@ node dist/index.js
 - *"Compare total cart cost across Quest/Labcorp self-pay labs for CBC, CMP, Lipid Panel, A1c, and TSH."*
 - *"Which direct-to-consumer lab testing sites charge $0 draw or physician fees?"*
 - *"How much does a comprehensive STD panel or total testosterone test cost out of pocket?"*
+
+## Try Online on Glama
+
+View the [LabTestInsight MCP server listing on Glama](https://glama.ai/mcp/servers/bronette/labtestinsight-mcp) to:
+
+- Browse the server's 5 tools and check its quality score
+- Test live lab price queries online using [MCP Inspector](https://glama.ai/mcp/inspector) before installing locally
 
 ## Data Attribution & Disclosure
 

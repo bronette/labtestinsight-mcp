@@ -14,7 +14,7 @@ const client = new PriceIndexClient();
 
 const server = new McpServer({
   name: "labtestinsight-mcp",
-  version: "1.0.1",
+  version: "1.0.2",
 });
 
 const READ_ONLY_ANNOTATIONS = {

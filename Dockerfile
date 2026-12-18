@@ -11,5 +11,5 @@ ENV NODE_ENV=production
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts
 COPY --from=builder /app/dist ./dist
-COPY README.md LICENSE server.json smithery.yaml ./
+COPY README.md LICENSE smithery.yaml ./
 ENTRYPOINT ["node", "dist/index.js"]

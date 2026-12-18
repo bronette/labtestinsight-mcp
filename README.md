@@ -4,11 +4,11 @@
 
 A free, open, read-only [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server for comparing direct-to-consumer **self-pay Quest Diagnostics and Labcorp blood test cash prices** — with mandatory per-order draw/physician fees included at checkout.
 
-Powered by the public CC BY 4.0 [LabTestInsight Price Index JSON API](https://labtestinsight.com/api/price-index.json) (59+ self-pay lab tests, 300+ verified price records, 15 direct-pay providers).
+Powered by the public CC BY 4.0 [LabTestInsight Price Index JSON API](https://labtestinsight.com/api/price-index.json) (60+ self-pay lab tests, 340+ verified price records, 16 direct-pay providers including CalaDX, JustLabs, HealthLabs, Walk-In Lab, Ulta Lab Tests, RequestATest, STDcheck, and TestWell).
 
 - **No API key required**
 - **Strictly read-only** (no accounts, no PII, no writes)
-- **Honest checkout math**: adds each provider's disclosed per-order fee (`$0` to `$12.95`) once per order, ranks non-partners and affiliate partners strictly by lowest checkout total, and labels `affiliate_partner` + `date_recorded` on every row.
+- **Honest checkout math**: adds each provider's disclosed per-order fee (`$0` to `$18`) once per order, ranks non-partners and affiliate partners strictly by lowest checkout total, and labels `affiliate_partner` + `date_recorded` on every row.
 
 ## Available Tools
 

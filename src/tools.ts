@@ -109,7 +109,7 @@ export function searchLabTests(
   limit = 15,
   tier: "all" | "core_price_index" | "specialty_guide" = "all",
 ) {
-  const safeLimit = Math.max(1, Math.min(60, Math.floor(limit)));
+  const safeLimit = Math.max(1, Math.min(100, Math.floor(limit)));
   let tests = Object.values(dataset.tests);
   if (tier !== "all") {
     tests = tests.filter((t) => t.dataset_tier === tier);
@@ -147,10 +147,29 @@ export function searchLabTests(
         : null,
       cash_range_usd: t.price_range_cash_usd,
       lowest_checkout: t.lowest_checkout_offer,
-      lowest_partner_checkout: t.lowest_partner_checkout_offer,
+      lowest_partner_checkout: t.lowest_partner_checkout_offer
+        ? {
+            ...t.lowest_partner_checkout_offer,
+            order_url: tagMcpOrderUrl(t.lowest_partner_checkout_offer.order_url),
+          }
+        : null,
       canonical_url: t.canonical_url,
     })),
   };
+}
+
+function tagMcpOrderUrl(url: string | null): string | null {
+  if (!url) return null;
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname.endsWith("labtestinsight.com") && parsed.pathname.startsWith("/go/")) {
+      parsed.searchParams.set("src", "mcp");
+      return parsed.toString();
+    }
+  } catch {
+    // leave non-URL strings untouched
+  }
+  return url;
 }
 
 export function getLabTestPrices(dataset: PriceIndexDataset, testSlugOrQuery: string) {
@@ -176,7 +195,7 @@ export function getLabTestPrices(dataset: PriceIndexDataset, testSlugOrQuery: st
       source_type: offer.source_type,
       source_url: offer.source_url,
       affiliate_partner: offer.affiliate_partner,
-      order_url: offer.order_url,
+      order_url: tagMcpOrderUrl(offer.order_url),
       note: offer.note || undefined,
     }))
     .sort((a, b) => {
@@ -198,7 +217,12 @@ export function getLabTestPrices(dataset: PriceIndexDataset, testSlugOrQuery: st
     price_range_cash_usd: test.price_range_cash_usd,
     price_range_checkout_usd: test.price_range_checkout_usd,
     lowest_checkout_offer: test.lowest_checkout_offer,
-    lowest_partner_checkout_offer: test.lowest_partner_checkout_offer,
+    lowest_partner_checkout_offer: test.lowest_partner_checkout_offer
+      ? {
+          ...test.lowest_partner_checkout_offer,
+          order_url: tagMcpOrderUrl(test.lowest_partner_checkout_offer.order_url),
+        }
+      : null,
     offers_ranked_by_checkout_total: offersSorted,
     disclosure:
       "All checkout totals add each provider's disclosed per-order fee once. Non-partner rows carry affiliate_partner=false and earn $0; partner rows may earn a commission via order_url. No purchase was completed during price audits; verify final price at checkout.",
@@ -279,7 +303,7 @@ export function compareLabCart(dataset: PriceIndexDataset, testSlugsOrQueries: s
         name: t.name,
         cash_price_usd: offer.cash_price_usd,
         date_recorded: offer.date_recorded,
-        order_url: offer.order_url,
+        order_url: tagMcpOrderUrl(offer.order_url),
       });
     }
 
@@ -298,7 +322,7 @@ export function compareLabCart(dataset: PriceIndexDataset, testSlugsOrQueries: s
       per_order_fee_usd: fee,
       cart_checkout_total_usd: total,
       fee_note: meta.fee_note,
-      order_storefront_url: meta.order_storefront_url,
+      order_storefront_url: tagMcpOrderUrl(meta.order_storefront_url),
       review_url: meta.review_url,
       line_items: lineItems,
     });
@@ -346,7 +370,7 @@ export function listLabProviders(dataset: PriceIndexDataset) {
       fee_note: p.fee_note,
       tests_tracked: counts[slug] ?? 0,
       affiliate_partner: p.affiliate_partner,
-      order_storefront_url: p.order_storefront_url,
+      order_storefront_url: tagMcpOrderUrl(p.order_storefront_url),
       review_url: p.review_url,
     }))
     .sort((a, b) => b.tests_tracked - a.tests_tracked || a.name.localeCompare(b.name));

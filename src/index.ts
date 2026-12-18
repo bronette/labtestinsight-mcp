@@ -14,7 +14,7 @@ const client = new PriceIndexClient();
 
 const server = new McpServer({
   name: "labtestinsight-mcp",
-  version: "1.0.0",
+  version: "1.0.1",
 });
 
 const READ_ONLY_ANNOTATIONS = {
@@ -29,7 +29,7 @@ server.registerTool(
   {
     title: "Search Self-Pay Lab Tests",
     description:
-      "Search the LabTestInsight Direct-to-Consumer Lab Test Cash Price Index (59+ self-pay Quest/Labcorp tests) by test name, biomarker, or alias (e.g. 'a1c', 'thyroid', 'testosterone', 'apob', 'std', 'cbc'). Returns verified cash ranges, all-in checkout ranges (with mandatory per-order fees), lowest provider, and canonical LabTestInsight URLs.",
+      "Search the LabTestInsight Direct-to-Consumer Lab Test Cash Price Index (60+ self-pay Quest/Labcorp tests) by test name, biomarker, or alias (e.g. 'a1c', 'thyroid', 'testosterone', 'apob', 'std', 'cbc'). Returns verified cash ranges, all-in checkout ranges (with mandatory per-order fees), lowest provider, and canonical LabTestInsight URLs.",
     inputSchema: {
       query: z
         .string()
@@ -40,10 +40,10 @@ server.registerTool(
         .number()
         .int()
         .min(1)
-        .max(60)
+        .max(100)
         .optional()
         .default(15)
-        .describe("Maximum number of tests to return (1-60, default 15)."),
+        .describe("Maximum number of tests to return (1-100, default 15)."),
       tier: z
         .enum(["all", "core_price_index", "specialty_guide"])
         .optional()
@@ -66,7 +66,7 @@ server.registerTool(
   {
     title: "Get Lab Test Prices Across Providers",
     description:
-      "Get verified cash prices, disclosed per-order fees ($0-$12.95), and all-in checkout totals for a specific self-pay lab test across every tracked Quest/Labcorp direct-pay provider, ranked lowest checkout total first with dates recorded, source URLs, and affiliate disclosures.",
+      "Get verified cash prices, disclosed per-order fees ($0-$18), and all-in checkout totals for a specific self-pay lab test across every tracked Quest/Labcorp direct-pay provider, ranked lowest checkout total first with dates recorded, source URLs, and affiliate disclosures.",
     inputSchema: {
       test: z
         .string()

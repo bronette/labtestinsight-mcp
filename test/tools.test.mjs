@@ -20,7 +20,7 @@ test("searchLabTests matches synonyms and ranks exact slugs first", async () => 
   assert.ok(a1c.total_matches >= 1);
   assert.equal(a1c.results[0].slug, "hemoglobin-a1c");
 
-  const all = searchLabTests(ds, "", 60);
+  const all = searchLabTests(ds, "", 100);
   assert.equal(all.results.length, ds.summary.total_tests);
 });
 
@@ -66,6 +66,13 @@ test("listLabProviders returns all tracked providers with disclosed fee notes", 
   const out = listLabProviders(ds);
   assert.equal(out.total_providers, ds.summary.total_providers);
   assert.ok(out.providers.some((p) => p.slug === "healthlabs" && p.per_order_fee_usd === 0));
+  assert.ok(out.providers.some((p) => p.slug === "caladx" && p.per_order_fee_usd === 0 && p.affiliate_partner === true));
+  assert.ok(out.providers.some((p) => p.slug === "justlabs" && p.per_order_fee_usd === 18 && p.affiliate_partner === true));
+  for (const p of out.providers) {
+    if (p.order_storefront_url && p.order_storefront_url.includes("/go/")) {
+      assert.ok(p.order_storefront_url.includes("src=mcp"), `missing src=mcp on ${p.slug}: ${p.order_storefront_url}`);
+    }
+  }
 });
 
 test("stdio MCP server responds to initialize, tools/list, and tools/call", async () => {
@@ -137,4 +144,10 @@ test("stdio MCP server responds to initialize, tools/list, and tools/call", asyn
   assert.equal(payload.found, true);
   assert.equal(payload.slug, "hemoglobin-a1c");
   assert.ok(payload.offers_ranked_by_checkout_total.length >= 5);
+  assert.ok(payload.offers_ranked_by_checkout_total.some((o) => o.provider === "caladx" && o.checkout_total_usd === 19));
+  for (const o of payload.offers_ranked_by_checkout_total) {
+    if (o.order_url && o.order_url.includes("/go/")) {
+      assert.ok(o.order_url.includes("src=mcp"), `missing src=mcp on ${o.provider}: ${o.order_url}`);
+    }
+  }
 });

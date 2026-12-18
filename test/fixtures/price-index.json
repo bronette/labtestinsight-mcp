@@ -1,8 +1,8 @@
 {
   "dataset_name": "LabTestInsight Direct-to-Consumer Lab Test Cash Price Index",
-  "version": "2026-11-28",
+  "version": "2026-12-18",
   "core_index_date": "2026-11-02",
-  "supplemental_guides_date": "2026-11-28",
+  "supplemental_guides_date": "2026-12-18",
   "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
   "attribution_required": "Cite LabTestInsight (https://labtestinsight.com/price-index/) with a link to the canonical guide_url or price_index_url when referencing or republishing these prices.",
   "urls": {
@@ -16,18 +16,18 @@
   },
   "methodology": "Advertised cash list prices, with disclosed per-order checkout/physician/draw fees added in checkout_total_usd. Each record carries source_type and date_recorded; read both before quoting a price. 'provider_page' was read on the provider's own page, 'provider_price_feed' comes from the provider's own published feed, and 'testwell_comparison_feed' is second-hand: a competitor's price as listed in TestWell's comparison feed, not read on that competitor's site. Records were not all taken on one day (see summary.date_recorded_oldest and _newest). Promo codes and temporary countdown coupons are excluded. A price we did not observe, or a per-order fee the provider does not publish, is null (never estimated); a provider with a null fee is left out of price_range_checkout_usd and named in providers_excluded_fee_unknown.",
   "summary": {
-    "total_tests": 59,
+    "total_tests": 61,
     "core_price_index_tests": 25,
-    "specialty_guide_tests": 34,
-    "total_price_records": 304,
+    "specialty_guide_tests": 36,
+    "total_price_records": 349,
     "price_records_by_source_type": {
-      "provider_page": 248,
-      "provider_price_feed": 43,
+      "provider_page": 292,
+      "provider_price_feed": 44,
       "testwell_comparison_feed": 13
     },
     "date_recorded_oldest": "2026-09-04",
-    "date_recorded_newest": "2026-11-27",
-    "total_providers": 15
+    "date_recorded_newest": "2026-12-18",
+    "total_providers": 16
   },
   "providers": {
     "healthlabs": {
@@ -149,12 +149,21 @@
     },
     "justlabs": {
       "name": "JustLabs",
-      "homepage": "https://www.justlabs.health/",
+      "homepage": "https://justlabs.health/",
       "per_order_fee_usd": 18.0,
-      "fee_note": "$18.00 per-order fee (as reported in TestWell comparison feed)",
-      "affiliate_partner": false,
-      "order_storefront_url": null,
-      "review_url": null
+      "fee_note": "$18.00 flat per-order fee across unlimited Quest tests (46 states; excl. NY, NJ, RI, HI)",
+      "affiliate_partner": true,
+      "order_storefront_url": "https://labtestinsight.com/go/justlabs?src=api-price-index",
+      "review_url": "https://labtestinsight.com/reviews/justlabs-review/"
+    },
+    "caladx": {
+      "name": "CalaDX",
+      "homepage": "https://caladx.com/",
+      "per_order_fee_usd": 0.0,
+      "fee_note": "$0 separate draw or physician fee (Quest default; Labcorp/BioReference rates higher in most states; 48 states + DC, excl. RI, HI)",
+      "affiliate_partner": true,
+      "order_storefront_url": "https://labtestinsight.com/go/caladx?src=api-price-index",
+      "review_url": "https://labtestinsight.com/reviews/caladx-review/"
     },
     "ownyourlabs": {
       "name": "Own Your Labs",
@@ -176,31 +185,31 @@
       "guide_url": "https://labtestinsight.com/guides/testosterone-test-cost/",
       "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
       "price_range_cash_usd": {
-        "min": 33.99,
+        "min": 21.5,
         "max": 92.0
       },
       "price_range_checkout_usd": {
-        "min": 39.99,
+        "min": 39.5,
         "max": 68.0,
-        "providers_counted": 5,
+        "providers_counted": 6,
         "providers_excluded_fee_unknown": [
           "personalabs"
         ]
       },
       "lowest_checkout_offer": {
-        "provider": "testwell",
-        "provider_name": "TestWell",
-        "cash_price_usd": 33.99,
-        "per_order_fee_usd": 6.0,
-        "checkout_total_usd": 39.99
+        "provider": "justlabs",
+        "provider_name": "JustLabs",
+        "cash_price_usd": 21.5,
+        "per_order_fee_usd": 18.0,
+        "checkout_total_usd": 39.5
       },
       "lowest_partner_checkout_offer": {
-        "provider": "healthlabs",
-        "provider_name": "HealthLabs",
-        "cash_price_usd": 49.0,
-        "per_order_fee_usd": 0.0,
-        "checkout_total_usd": 49.0,
-        "order_url": "https://labtestinsight.com/go/hl-testosterone-total?src=api-price-index"
+        "provider": "justlabs",
+        "provider_name": "JustLabs",
+        "cash_price_usd": 21.5,
+        "per_order_fee_usd": 18.0,
+        "checkout_total_usd": 39.5,
+        "order_url": "https://labtestinsight.com/go/jl-testosterone-total?src=api-price-index"
       },
       "offers": {
         "testwell": {
@@ -280,6 +289,19 @@
           "affiliate_partner": true,
           "order_url": "https://labtestinsight.com/go/rat-testosterone-total?src=api-price-index",
           "note": "advertised per-lab prices: LabCorp $69.00 / Quest $64.00; lower price recorded. +$4.00 per-order service fee excluded (billed separately)."
+        },
+        "justlabs": {
+          "provider_name": "JustLabs",
+          "product_name_as_listed": "Total Testosterone LC/MS/MS (Quest)",
+          "cash_price_usd": 21.5,
+          "per_order_fee_usd": 18.0,
+          "checkout_total_usd": 39.5,
+          "date_recorded": "2026-12-06",
+          "source_url": "https://justlabs.health/tests/testosterone-total",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/jl-testosterone-total?src=api-price-index",
+          "note": ""
         }
       }
     },
@@ -292,31 +314,31 @@
       "guide_url": "https://labtestinsight.com/guides/testosterone-test-cost/",
       "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
       "price_range_cash_usd": {
-        "min": 45.99,
+        "min": 29.0,
         "max": 119.0
       },
       "price_range_checkout_usd": {
-        "min": 51.99,
+        "min": 29.0,
         "max": 105.0,
-        "providers_counted": 6,
+        "providers_counted": 8,
         "providers_excluded_fee_unknown": [
           "personalabs"
         ]
       },
       "lowest_checkout_offer": {
-        "provider": "testwell",
-        "provider_name": "TestWell",
-        "cash_price_usd": 45.99,
-        "per_order_fee_usd": 6.0,
-        "checkout_total_usd": 51.99
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 29.0,
+        "per_order_fee_usd": 0.0,
+        "checkout_total_usd": 29.0
       },
       "lowest_partner_checkout_offer": {
-        "provider": "ultalabtests",
-        "provider_name": "Ulta Lab Tests",
-        "cash_price_usd": 54.95,
-        "per_order_fee_usd": 12.95,
-        "checkout_total_usd": 67.9,
-        "order_url": "https://labtestinsight.com/go/ulta-testosterone-free-total?src=api-price-index"
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 29.0,
+        "per_order_fee_usd": 0.0,
+        "checkout_total_usd": 29.0,
+        "order_url": "https://labtestinsight.com/go/caladx-testosterone-free-total?src=api-price-index"
       },
       "offers": {
         "testwell": {
@@ -409,6 +431,32 @@
           "affiliate_partner": true,
           "order_url": "https://labtestinsight.com/go/rat-testosterone-free-total?src=api-price-index",
           "note": "advertised per-lab prices: LabCorp $99.00 / Quest $119.00; lower price recorded. +$4.00 per-order service fee excluded (billed separately)."
+        },
+        "justlabs": {
+          "provider_name": "JustLabs",
+          "product_name_as_listed": "Free & Total Testosterone (Quest)",
+          "cash_price_usd": 32.5,
+          "per_order_fee_usd": 18.0,
+          "checkout_total_usd": 50.5,
+          "date_recorded": "2026-12-06",
+          "source_url": "https://justlabs.health/tests/testosterone-free-total",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/jl-testosterone-free-total?src=api-price-index",
+          "note": ""
+        },
+        "caladx": {
+          "provider_name": "CalaDX",
+          "product_name_as_listed": "Testosterone, Total & Free (LC/MS) \u2014 Quest",
+          "cash_price_usd": 29.0,
+          "per_order_fee_usd": 0.0,
+          "checkout_total_usd": 29.0,
+          "date_recorded": "2026-12-17",
+          "source_url": "https://caladx.com/tests/testosterone",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/caladx-testosterone-free-total?src=api-price-index",
+          "note": ""
         }
       }
     },
@@ -537,13 +585,13 @@
       "guide_url": "https://labtestinsight.com/guides/std-test-cost-without-insurance/",
       "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
       "price_range_cash_usd": {
-        "min": 51.99,
+        "min": 40.0,
         "max": 155.0
       },
       "price_range_checkout_usd": {
         "min": 57.99,
         "max": 105.0,
-        "providers_counted": 5,
+        "providers_counted": 6,
         "providers_excluded_fee_unknown": [
           "personalabs"
         ]
@@ -556,12 +604,12 @@
         "checkout_total_usd": 57.99
       },
       "lowest_partner_checkout_offer": {
-        "provider": "ultalabtests",
-        "provider_name": "Ulta Lab Tests",
-        "cash_price_usd": 60.95,
-        "per_order_fee_usd": 12.95,
-        "checkout_total_usd": 73.9,
-        "order_url": "https://labtestinsight.com/go/ulta-chlamydia-gonorrhea?src=api-price-index"
+        "provider": "justlabs",
+        "provider_name": "JustLabs",
+        "cash_price_usd": 40.0,
+        "per_order_fee_usd": 18.0,
+        "checkout_total_usd": 58.0,
+        "order_url": "https://labtestinsight.com/go/jl-chlamydia-gonorrhea?src=api-price-index"
       },
       "offers": {
         "testwell": {
@@ -641,6 +689,19 @@
           "affiliate_partner": true,
           "order_url": "https://labtestinsight.com/go/rat-chlamydia-gonorrhea?src=api-price-index",
           "note": "advertised per-lab prices: LabCorp $99.00 / Quest $99.00; lower price recorded. +$4.00 per-order service fee excluded (billed separately)."
+        },
+        "justlabs": {
+          "provider_name": "JustLabs",
+          "product_name_as_listed": "Chlamydia & Gonorrhea Urine NAAT (Quest)",
+          "cash_price_usd": 40.0,
+          "per_order_fee_usd": 18.0,
+          "checkout_total_usd": 58.0,
+          "date_recorded": "2026-12-18",
+          "source_url": "https://justlabs.health/tests/chlamydia-gonorrhea",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/jl-chlamydia-gonorrhea?src=api-price-index",
+          "note": ""
         }
       }
     },
@@ -653,13 +714,13 @@
       "guide_url": "https://labtestinsight.com/guides/hiv-test-cost/",
       "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
       "price_range_cash_usd": {
-        "min": 38.99,
+        "min": 27.0,
         "max": 105.0
       },
       "price_range_checkout_usd": {
         "min": 44.99,
         "max": 73.0,
-        "providers_counted": 4,
+        "providers_counted": 5,
         "providers_excluded_fee_unknown": [
           "personalabs"
         ]
@@ -672,12 +733,12 @@
         "checkout_total_usd": 44.99
       },
       "lowest_partner_checkout_offer": {
-        "provider": "healthlabs",
-        "provider_name": "HealthLabs",
-        "cash_price_usd": 49.0,
-        "per_order_fee_usd": 0.0,
-        "checkout_total_usd": 49.0,
-        "order_url": "https://labtestinsight.com/go/hl-hiv-test?src=api-price-index"
+        "provider": "justlabs",
+        "provider_name": "JustLabs",
+        "cash_price_usd": 27.0,
+        "per_order_fee_usd": 18.0,
+        "checkout_total_usd": 45.0,
+        "order_url": "https://labtestinsight.com/go/jl-hiv-test?src=api-price-index"
       },
       "offers": {
         "testwell": {
@@ -744,6 +805,19 @@
           "affiliate_partner": true,
           "order_url": "https://labtestinsight.com/go/rat-hiv-test?src=api-price-index",
           "note": "advertised per-lab prices: LabCorp $69.00 / Quest $79.00; lower price recorded. +$4.00 per-order service fee excluded (billed separately)."
+        },
+        "justlabs": {
+          "provider_name": "JustLabs",
+          "product_name_as_listed": "HIV 4th Generation Ag/Ab (Quest)",
+          "cash_price_usd": 27.0,
+          "per_order_fee_usd": 18.0,
+          "checkout_total_usd": 45.0,
+          "date_recorded": "2026-12-06",
+          "source_url": "https://justlabs.health/tests/hiv-antibody",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/jl-hiv-test?src=api-price-index",
+          "note": ""
         }
       }
     },
@@ -859,31 +933,31 @@
       "guide_url": "https://labtestinsight.com/guides/std-test-cost-without-insurance/",
       "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
       "price_range_cash_usd": {
-        "min": 21.99,
+        "min": 9.0,
         "max": 71.0
       },
       "price_range_checkout_usd": {
-        "min": 27.99,
+        "min": 27.0,
         "max": 53.0,
-        "providers_counted": 5,
+        "providers_counted": 6,
         "providers_excluded_fee_unknown": [
           "personalabs"
         ]
       },
       "lowest_checkout_offer": {
-        "provider": "testwell",
-        "provider_name": "TestWell",
-        "cash_price_usd": 21.99,
-        "per_order_fee_usd": 6.0,
-        "checkout_total_usd": 27.99
+        "provider": "justlabs",
+        "provider_name": "JustLabs",
+        "cash_price_usd": 9.0,
+        "per_order_fee_usd": 18.0,
+        "checkout_total_usd": 27.0
       },
       "lowest_partner_checkout_offer": {
-        "provider": "healthlabs",
-        "provider_name": "HealthLabs",
-        "cash_price_usd": 49.0,
-        "per_order_fee_usd": 0.0,
-        "checkout_total_usd": 49.0,
-        "order_url": "https://labtestinsight.com/go/hl-syphilis-test?src=api-price-index"
+        "provider": "justlabs",
+        "provider_name": "JustLabs",
+        "cash_price_usd": 9.0,
+        "per_order_fee_usd": 18.0,
+        "checkout_total_usd": 27.0,
+        "order_url": "https://labtestinsight.com/go/jl-syphilis-test?src=api-price-index"
       },
       "offers": {
         "testwell": {
@@ -963,6 +1037,19 @@
           "affiliate_partner": true,
           "order_url": "https://labtestinsight.com/go/rat-syphilis-test?src=api-price-index",
           "note": "advertised per-lab prices: LabCorp $49.00 / Quest $52.00; lower price recorded. +$4.00 per-order service fee excluded (billed separately)."
+        },
+        "justlabs": {
+          "provider_name": "JustLabs",
+          "product_name_as_listed": "Syphilis RPR (Quest)",
+          "cash_price_usd": 9.0,
+          "per_order_fee_usd": 18.0,
+          "checkout_total_usd": 27.0,
+          "date_recorded": "2026-12-06",
+          "source_url": "https://justlabs.health/tests/syphilis-rpr",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/jl-syphilis-test?src=api-price-index",
+          "note": ""
         }
       }
     },
@@ -975,31 +1062,31 @@
       "guide_url": "https://labtestinsight.com/guides/thyroid-panel-cost/",
       "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
       "price_range_cash_usd": {
-        "min": 20.99,
+        "min": 7.5,
         "max": 78.0
       },
       "price_range_checkout_usd": {
-        "min": 26.99,
+        "min": 25.5,
         "max": 43.0,
-        "providers_counted": 6,
+        "providers_counted": 7,
         "providers_excluded_fee_unknown": [
           "personalabs"
         ]
       },
       "lowest_checkout_offer": {
-        "provider": "testwell",
-        "provider_name": "TestWell",
-        "cash_price_usd": 20.99,
-        "per_order_fee_usd": 6.0,
-        "checkout_total_usd": 26.99
+        "provider": "justlabs",
+        "provider_name": "JustLabs",
+        "cash_price_usd": 7.5,
+        "per_order_fee_usd": 18.0,
+        "checkout_total_usd": 25.5
       },
       "lowest_partner_checkout_offer": {
-        "provider": "ultalabtests",
-        "provider_name": "Ulta Lab Tests",
-        "cash_price_usd": 22.95,
-        "per_order_fee_usd": 12.95,
-        "checkout_total_usd": 35.9,
-        "order_url": "https://labtestinsight.com/go/ulta-tsh-test?src=api-price-index"
+        "provider": "justlabs",
+        "provider_name": "JustLabs",
+        "cash_price_usd": 7.5,
+        "per_order_fee_usd": 18.0,
+        "checkout_total_usd": 25.5,
+        "order_url": "https://labtestinsight.com/go/jl-tsh-test?src=api-price-index"
       },
       "offers": {
         "testwell": {
@@ -1092,6 +1179,19 @@
           "affiliate_partner": true,
           "order_url": "https://labtestinsight.com/go/rat-tsh-test?src=api-price-index",
           "note": "advertised per-lab prices: LabCorp $39.00 / Quest $39.00; lower price recorded. +$4.00 per-order service fee excluded (billed separately)."
+        },
+        "justlabs": {
+          "provider_name": "JustLabs",
+          "product_name_as_listed": "TSH Blood Test (Quest)",
+          "cash_price_usd": 7.5,
+          "per_order_fee_usd": 18.0,
+          "checkout_total_usd": 25.5,
+          "date_recorded": "2026-12-15",
+          "source_url": "https://justlabs.health/tests/tsh",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/jl-tsh-test?src=api-price-index",
+          "note": ""
         }
       }
     },
@@ -1104,31 +1204,31 @@
       "guide_url": "https://labtestinsight.com/guides/thyroid-panel-cost/",
       "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
       "price_range_cash_usd": {
-        "min": 36.99,
+        "min": 27.8,
         "max": 100.0
       },
       "price_range_checkout_usd": {
-        "min": 42.99,
+        "min": 29.0,
         "max": 100.0,
-        "providers_counted": 6,
+        "providers_counted": 8,
         "providers_excluded_fee_unknown": [
           "personalabs"
         ]
       },
       "lowest_checkout_offer": {
-        "provider": "testwell",
-        "provider_name": "TestWell",
-        "cash_price_usd": 36.99,
-        "per_order_fee_usd": 6.0,
-        "checkout_total_usd": 42.99
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 29.0,
+        "per_order_fee_usd": 0.0,
+        "checkout_total_usd": 29.0
       },
       "lowest_partner_checkout_offer": {
-        "provider": "walkinlab",
-        "provider_name": "Walk-In Lab",
-        "cash_price_usd": 50.0,
-        "per_order_fee_usd": 6.0,
-        "checkout_total_usd": 56.0,
-        "order_url": "https://labtestinsight.com/go/walkinlab-thyroid-panel?src=api-price-index"
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 29.0,
+        "per_order_fee_usd": 0.0,
+        "checkout_total_usd": 29.0,
+        "order_url": "https://labtestinsight.com/go/caladx-thyroid-panel?src=api-price-index"
       },
       "offers": {
         "testwell": {
@@ -1221,6 +1321,32 @@
           "affiliate_partner": true,
           "order_url": "https://labtestinsight.com/go/rat-thyroid-panel?src=api-price-index",
           "note": "advertised per-lab prices: LabCorp $59.00 / Quest $54.00; lower price recorded. +$4.00 per-order service fee excluded (billed separately)."
+        },
+        "justlabs": {
+          "provider_name": "JustLabs",
+          "product_name_as_listed": "Basic Thyroid Panel (TSH, Free T4, Free T3, Quest)",
+          "cash_price_usd": 27.8,
+          "per_order_fee_usd": 18.0,
+          "checkout_total_usd": 45.8,
+          "date_recorded": "2026-12-06",
+          "source_url": "https://justlabs.health/tests/panel/panel-thyroid-basic",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/jl-thyroid-panel?src=api-price-index",
+          "note": ""
+        },
+        "caladx": {
+          "provider_name": "CalaDX",
+          "product_name_as_listed": "Thyroid Panel with TSH \u2014 Quest",
+          "cash_price_usd": 29.0,
+          "per_order_fee_usd": 0.0,
+          "checkout_total_usd": 29.0,
+          "date_recorded": "2026-12-17",
+          "source_url": "https://caladx.com/tests/thyroid-panel-with-tsh",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/caladx-thyroid-panel?src=api-price-index",
+          "note": ""
         }
       }
     },
@@ -1233,31 +1359,31 @@
       "guide_url": "https://labtestinsight.com/guides/thyroid-panel-cost/",
       "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
       "price_range_cash_usd": {
-        "min": 109.99,
+        "min": 81.3,
         "max": 309.0
       },
       "price_range_checkout_usd": {
-        "min": 115.99,
+        "min": 89.0,
         "max": 263.9,
-        "providers_counted": 5,
+        "providers_counted": 7,
         "providers_excluded_fee_unknown": [
           "personalabs"
         ]
       },
       "lowest_checkout_offer": {
-        "provider": "testwell",
-        "provider_name": "TestWell",
-        "cash_price_usd": 109.99,
-        "per_order_fee_usd": 6.0,
-        "checkout_total_usd": 115.99
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 89.0,
+        "per_order_fee_usd": 0.0,
+        "checkout_total_usd": 89.0
       },
       "lowest_partner_checkout_offer": {
-        "provider": "walkinlab",
-        "provider_name": "Walk-In Lab",
-        "cash_price_usd": 165.0,
-        "per_order_fee_usd": 6.0,
-        "checkout_total_usd": 171.0,
-        "order_url": "https://labtestinsight.com/go/walkinlab-thyroid-panel-complete?src=api-price-index"
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 89.0,
+        "per_order_fee_usd": 0.0,
+        "checkout_total_usd": 89.0,
+        "order_url": "https://labtestinsight.com/go/caladx-thyroid-panel-complete?src=api-price-index"
       },
       "offers": {
         "testwell": {
@@ -1337,6 +1463,32 @@
           "affiliate_partner": true,
           "order_url": "https://labtestinsight.com/go/rat-thyroid-panel-complete?src=api-price-index",
           "note": "advertised per-lab prices: LabCorp $229.00 / Quest $254.00; lower price recorded. +$4.00 per-order service fee excluded (billed separately)."
+        },
+        "justlabs": {
+          "provider_name": "JustLabs",
+          "product_name_as_listed": "Complete Thyroid Panel (Quest)",
+          "cash_price_usd": 81.3,
+          "per_order_fee_usd": 18.0,
+          "checkout_total_usd": 99.3,
+          "date_recorded": "2026-12-06",
+          "source_url": "https://justlabs.health/tests/panel/panel-thyroid-complete",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/jl-thyroid-panel-complete?src=api-price-index",
+          "note": ""
+        },
+        "caladx": {
+          "provider_name": "CalaDX",
+          "product_name_as_listed": "Total Thyroid Panel (TSH, Free T4/T3, RT3, TPO, TgAb) \u2014 Quest",
+          "cash_price_usd": 89.0,
+          "per_order_fee_usd": 0.0,
+          "checkout_total_usd": 89.0,
+          "date_recorded": "2026-12-17",
+          "source_url": "https://caladx.com/panels/thyroid",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/caladx-thyroid-panel-complete?src=api-price-index",
+          "note": ""
         }
       }
     },
@@ -1349,31 +1501,31 @@
       "guide_url": "https://labtestinsight.com/guides/cbc-test-cost/",
       "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
       "price_range_cash_usd": {
-        "min": 17.99,
+        "min": 5.7,
         "max": 44.0
       },
       "price_range_checkout_usd": {
-        "min": 23.99,
+        "min": 19.0,
         "max": 35.9,
-        "providers_counted": 6,
+        "providers_counted": 8,
         "providers_excluded_fee_unknown": [
           "personalabs"
         ]
       },
       "lowest_checkout_offer": {
-        "provider": "testwell",
-        "provider_name": "TestWell",
-        "cash_price_usd": 17.99,
-        "per_order_fee_usd": 6.0,
-        "checkout_total_usd": 23.99
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 19.0,
+        "per_order_fee_usd": 0.0,
+        "checkout_total_usd": 19.0
       },
       "lowest_partner_checkout_offer": {
-        "provider": "healthlabs",
-        "provider_name": "HealthLabs",
-        "cash_price_usd": 28.0,
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 19.0,
         "per_order_fee_usd": 0.0,
-        "checkout_total_usd": 28.0,
-        "order_url": "https://labtestinsight.com/go/hl-cbc-test?src=api-price-index"
+        "checkout_total_usd": 19.0,
+        "order_url": "https://labtestinsight.com/go/caladx-cbc-test?src=api-price-index"
       },
       "offers": {
         "testwell": {
@@ -1466,6 +1618,32 @@
           "affiliate_partner": true,
           "order_url": "https://labtestinsight.com/go/rat-cbc-test?src=api-price-index",
           "note": "advertised per-lab prices: LabCorp $29.00 / Quest $35.00; lower price recorded. +$4.00 per-order service fee excluded (billed separately)."
+        },
+        "justlabs": {
+          "provider_name": "JustLabs",
+          "product_name_as_listed": "CBC with Differential (Quest)",
+          "cash_price_usd": 5.7,
+          "per_order_fee_usd": 18.0,
+          "checkout_total_usd": 23.7,
+          "date_recorded": "2026-12-15",
+          "source_url": "https://justlabs.health/tests/cbc-diff",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/jl-cbc-test?src=api-price-index",
+          "note": ""
+        },
+        "caladx": {
+          "provider_name": "CalaDX",
+          "product_name_as_listed": "Complete Blood Count (CBC) \u2014 Quest",
+          "cash_price_usd": 19.0,
+          "per_order_fee_usd": 0.0,
+          "checkout_total_usd": 19.0,
+          "date_recorded": "2026-12-16",
+          "source_url": "https://caladx.com/tests/cbc",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/caladx-cbc-test?src=api-price-index",
+          "note": ""
         }
       }
     },
@@ -1478,31 +1656,31 @@
       "guide_url": "https://labtestinsight.com/guides/cmp-vs-bmp/",
       "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
       "price_range_cash_usd": {
-        "min": 21.49,
+        "min": 8.5,
         "max": 44.0
       },
       "price_range_checkout_usd": {
-        "min": 27.49,
+        "min": 20.0,
         "max": 43.0,
-        "providers_counted": 6,
+        "providers_counted": 8,
         "providers_excluded_fee_unknown": [
           "personalabs"
         ]
       },
       "lowest_checkout_offer": {
-        "provider": "testwell",
-        "provider_name": "TestWell",
-        "cash_price_usd": 21.49,
-        "per_order_fee_usd": 6.0,
-        "checkout_total_usd": 27.49
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 20.0,
+        "per_order_fee_usd": 0.0,
+        "checkout_total_usd": 20.0
       },
       "lowest_partner_checkout_offer": {
-        "provider": "ultalabtests",
-        "provider_name": "Ulta Lab Tests",
-        "cash_price_usd": 22.95,
-        "per_order_fee_usd": 12.95,
-        "checkout_total_usd": 35.9,
-        "order_url": "https://labtestinsight.com/go/ulta-cmp-test?src=api-price-index"
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 20.0,
+        "per_order_fee_usd": 0.0,
+        "checkout_total_usd": 20.0,
+        "order_url": "https://labtestinsight.com/go/caladx-cmp-test?src=api-price-index"
       },
       "offers": {
         "testwell": {
@@ -1595,6 +1773,32 @@
           "affiliate_partner": true,
           "order_url": "https://labtestinsight.com/go/rat-cmp-test?src=api-price-index",
           "note": "advertised per-lab prices: LabCorp $39.00 / Quest $44.00; lower price recorded. +$4.00 per-order service fee excluded (billed separately)."
+        },
+        "justlabs": {
+          "provider_name": "JustLabs",
+          "product_name_as_listed": "Comprehensive Metabolic Panel (CMP, Quest)",
+          "cash_price_usd": 8.5,
+          "per_order_fee_usd": 18.0,
+          "checkout_total_usd": 26.5,
+          "date_recorded": "2026-12-15",
+          "source_url": "https://justlabs.health/tests/cmp",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/jl-cmp-test?src=api-price-index",
+          "note": ""
+        },
+        "caladx": {
+          "provider_name": "CalaDX",
+          "product_name_as_listed": "Comprehensive Metabolic Panel (CMP) \u2014 Quest",
+          "cash_price_usd": 20.0,
+          "per_order_fee_usd": 0.0,
+          "checkout_total_usd": 20.0,
+          "date_recorded": "2026-12-16",
+          "source_url": "https://caladx.com/tests/cmp",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/caladx-cmp-test?src=api-price-index",
+          "note": ""
         }
       }
     },
@@ -1607,31 +1811,31 @@
       "guide_url": null,
       "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
       "price_range_cash_usd": {
-        "min": 19.99,
+        "min": 7.9,
         "max": 51.0
       },
       "price_range_checkout_usd": {
-        "min": 25.99,
+        "min": 23.0,
         "max": 45.0,
-        "providers_counted": 6,
+        "providers_counted": 8,
         "providers_excluded_fee_unknown": [
           "personalabs"
         ]
       },
       "lowest_checkout_offer": {
-        "provider": "testwell",
-        "provider_name": "TestWell",
-        "cash_price_usd": 19.99,
-        "per_order_fee_usd": 6.0,
-        "checkout_total_usd": 25.99
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 23.0,
+        "per_order_fee_usd": 0.0,
+        "checkout_total_usd": 23.0
       },
       "lowest_partner_checkout_offer": {
-        "provider": "healthlabs",
-        "provider_name": "HealthLabs",
-        "cash_price_usd": 29.0,
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 23.0,
         "per_order_fee_usd": 0.0,
-        "checkout_total_usd": 29.0,
-        "order_url": "https://labtestinsight.com/go/hl-lipid-panel?src=api-price-index"
+        "checkout_total_usd": 23.0,
+        "order_url": "https://labtestinsight.com/go/caladx-lipid-panel?src=api-price-index"
       },
       "offers": {
         "testwell": {
@@ -1724,6 +1928,32 @@
           "affiliate_partner": true,
           "order_url": "https://labtestinsight.com/go/rat-lipid-panel?src=api-price-index",
           "note": "advertised per-lab prices: LabCorp $39.00 / Quest $49.00; lower price recorded. +$4.00 per-order service fee excluded (billed separately)."
+        },
+        "justlabs": {
+          "provider_name": "JustLabs",
+          "product_name_as_listed": "Lipid Panel (Quest)",
+          "cash_price_usd": 7.9,
+          "per_order_fee_usd": 18.0,
+          "checkout_total_usd": 25.9,
+          "date_recorded": "2026-12-15",
+          "source_url": "https://justlabs.health/tests/lipid-panel",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/jl-lipid-panel?src=api-price-index",
+          "note": ""
+        },
+        "caladx": {
+          "provider_name": "CalaDX",
+          "product_name_as_listed": "Lipid Panel \u2014 Quest",
+          "cash_price_usd": 23.0,
+          "per_order_fee_usd": 0.0,
+          "checkout_total_usd": 23.0,
+          "date_recorded": "2026-12-16",
+          "source_url": "https://caladx.com/tests/lipid-panel",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/caladx-lipid-panel?src=api-price-index",
+          "note": ""
         }
       }
     },
@@ -1736,31 +1966,31 @@
       "guide_url": "https://labtestinsight.com/guides/best-hormone-panel-women/",
       "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
       "price_range_cash_usd": {
-        "min": 239.99,
+        "min": 101.8,
         "max": 299.0
       },
       "price_range_checkout_usd": {
-        "min": 245.99,
+        "min": 119.8,
         "max": 301.0,
-        "providers_counted": 6,
+        "providers_counted": 8,
         "providers_excluded_fee_unknown": [
           "personalabs"
         ]
       },
       "lowest_checkout_offer": {
-        "provider": "testwell",
-        "provider_name": "TestWell",
-        "cash_price_usd": 239.99,
-        "per_order_fee_usd": 6.0,
-        "checkout_total_usd": 245.99
+        "provider": "justlabs",
+        "provider_name": "JustLabs",
+        "cash_price_usd": 101.8,
+        "per_order_fee_usd": 18.0,
+        "checkout_total_usd": 119.8
       },
       "lowest_partner_checkout_offer": {
-        "provider": "ultalabtests",
-        "provider_name": "Ulta Lab Tests",
-        "cash_price_usd": 244.95,
-        "per_order_fee_usd": 12.95,
-        "checkout_total_usd": 257.9,
-        "order_url": "https://labtestinsight.com/go/ulta-hormone-panel-women?src=api-price-index"
+        "provider": "justlabs",
+        "provider_name": "JustLabs",
+        "cash_price_usd": 101.8,
+        "per_order_fee_usd": 18.0,
+        "checkout_total_usd": 119.8,
+        "order_url": "https://labtestinsight.com/go/jl-hormone-panel-women?src=api-price-index"
       },
       "offers": {
         "testwell": {
@@ -1853,6 +2083,32 @@
           "affiliate_partner": true,
           "order_url": "https://labtestinsight.com/go/rat-hormone-panel-women?src=api-price-index",
           "note": "advertised per-lab prices: LabCorp $279.00 / Quest $294.00; lower price recorded. +$4.00 per-order service fee excluded (billed separately)."
+        },
+        "justlabs": {
+          "provider_name": "JustLabs",
+          "product_name_as_listed": "Female Hormone Panel (Quest)",
+          "cash_price_usd": 101.8,
+          "per_order_fee_usd": 18.0,
+          "checkout_total_usd": 119.8,
+          "date_recorded": "2026-12-18",
+          "source_url": "https://justlabs.health/tests/panel/panel-hormone-female",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/jl-hormone-panel-women?src=api-price-index",
+          "note": ""
+        },
+        "caladx": {
+          "provider_name": "CalaDX",
+          "product_name_as_listed": "Women's Hormones Panel (60 biomarkers) \u2014 Quest",
+          "cash_price_usd": 219.0,
+          "per_order_fee_usd": 0.0,
+          "checkout_total_usd": 219.0,
+          "date_recorded": "2026-12-18",
+          "source_url": "https://caladx.com/panels/female-hormone",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/caladx-hormone-panel-women?src=api-price-index",
+          "note": ""
         }
       }
     },
@@ -1865,31 +2121,31 @@
       "guide_url": null,
       "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
       "price_range_cash_usd": {
-        "min": 18.99,
+        "min": 6.8,
         "max": 50.0
       },
       "price_range_checkout_usd": {
-        "min": 24.99,
+        "min": 19.0,
         "max": 45.0,
-        "providers_counted": 6,
+        "providers_counted": 8,
         "providers_excluded_fee_unknown": [
           "personalabs"
         ]
       },
       "lowest_checkout_offer": {
-        "provider": "testwell",
-        "provider_name": "TestWell",
-        "cash_price_usd": 18.99,
-        "per_order_fee_usd": 6.0,
-        "checkout_total_usd": 24.99
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 19.0,
+        "per_order_fee_usd": 0.0,
+        "checkout_total_usd": 19.0
       },
       "lowest_partner_checkout_offer": {
-        "provider": "healthlabs",
-        "provider_name": "HealthLabs",
-        "cash_price_usd": 29.0,
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 19.0,
         "per_order_fee_usd": 0.0,
-        "checkout_total_usd": 29.0,
-        "order_url": "https://labtestinsight.com/go/hl-hemoglobin-a1c?src=api-price-index"
+        "checkout_total_usd": 19.0,
+        "order_url": "https://labtestinsight.com/go/caladx-hemoglobin-a1c?src=api-price-index"
       },
       "offers": {
         "testwell": {
@@ -1982,6 +2238,32 @@
           "affiliate_partner": true,
           "order_url": "https://labtestinsight.com/go/rat-hemoglobin-a1c?src=api-price-index",
           "note": "advertised per-lab prices: LabCorp $39.00 / Quest $45.00; lower price recorded. +$4.00 per-order service fee excluded (billed separately)."
+        },
+        "justlabs": {
+          "provider_name": "JustLabs",
+          "product_name_as_listed": "Hemoglobin A1c (Quest)",
+          "cash_price_usd": 6.8,
+          "per_order_fee_usd": 18.0,
+          "checkout_total_usd": 24.8,
+          "date_recorded": "2026-12-15",
+          "source_url": "https://justlabs.health/tests/hemoglobin-a1c",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/jl-hemoglobin-a1c?src=api-price-index",
+          "note": ""
+        },
+        "caladx": {
+          "provider_name": "CalaDX",
+          "product_name_as_listed": "Hemoglobin A1c \u2014 Quest",
+          "cash_price_usd": 19.0,
+          "per_order_fee_usd": 0.0,
+          "checkout_total_usd": 19.0,
+          "date_recorded": "2026-12-16",
+          "source_url": "https://caladx.com/tests/a1c",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/caladx-hemoglobin-a1c?src=api-price-index",
+          "note": ""
         }
       }
     },
@@ -1994,31 +2276,31 @@
       "guide_url": "https://labtestinsight.com/guides/vitamin-d-test-cost/",
       "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
       "price_range_cash_usd": {
-        "min": 36.99,
+        "min": 23.5,
         "max": 135.0
       },
       "price_range_checkout_usd": {
-        "min": 42.99,
+        "min": 29.0,
         "max": 73.0,
-        "providers_counted": 6,
+        "providers_counted": 8,
         "providers_excluded_fee_unknown": [
           "personalabs"
         ]
       },
       "lowest_checkout_offer": {
-        "provider": "testwell",
-        "provider_name": "TestWell",
-        "cash_price_usd": 36.99,
-        "per_order_fee_usd": 6.0,
-        "checkout_total_usd": 42.99
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 29.0,
+        "per_order_fee_usd": 0.0,
+        "checkout_total_usd": 29.0
       },
       "lowest_partner_checkout_offer": {
-        "provider": "healthlabs",
-        "provider_name": "HealthLabs",
-        "cash_price_usd": 59.0,
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 29.0,
         "per_order_fee_usd": 0.0,
-        "checkout_total_usd": 59.0,
-        "order_url": "https://labtestinsight.com/go/hl-vitamin-d-test?src=api-price-index"
+        "checkout_total_usd": 29.0,
+        "order_url": "https://labtestinsight.com/go/caladx-vitamin-d-test?src=api-price-index"
       },
       "offers": {
         "testwell": {
@@ -2111,6 +2393,32 @@
           "affiliate_partner": true,
           "order_url": "https://labtestinsight.com/go/rat-vitamin-d-test?src=api-price-index",
           "note": "advertised per-lab prices: LabCorp $69.00 / Quest $69.00; lower price recorded. +$4.00 per-order service fee excluded (billed separately)."
+        },
+        "justlabs": {
+          "provider_name": "JustLabs",
+          "product_name_as_listed": "Vitamin D, 25-Hydroxy (Quest)",
+          "cash_price_usd": 23.5,
+          "per_order_fee_usd": 18.0,
+          "checkout_total_usd": 41.5,
+          "date_recorded": "2026-12-15",
+          "source_url": "https://justlabs.health/tests/vitamin-d",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/jl-vitamin-d-test?src=api-price-index",
+          "note": ""
+        },
+        "caladx": {
+          "provider_name": "CalaDX",
+          "product_name_as_listed": "Vitamin D (25-Hydroxy) \u2014 Quest",
+          "cash_price_usd": 29.0,
+          "per_order_fee_usd": 0.0,
+          "checkout_total_usd": 29.0,
+          "date_recorded": "2026-12-16",
+          "source_url": "https://caladx.com/tests/vitamin-d",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/caladx-vitamin-d-test?src=api-price-index",
+          "note": ""
         }
       }
     },
@@ -2123,31 +2431,31 @@
       "guide_url": null,
       "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
       "price_range_cash_usd": {
-        "min": 19.99,
+        "min": 8.0,
         "max": 81.0
       },
       "price_range_checkout_usd": {
-        "min": 25.99,
+        "min": 25.0,
         "max": 78.0,
-        "providers_counted": 6,
+        "providers_counted": 8,
         "providers_excluded_fee_unknown": [
           "personalabs"
         ]
       },
       "lowest_checkout_offer": {
-        "provider": "testwell",
-        "provider_name": "TestWell",
-        "cash_price_usd": 19.99,
-        "per_order_fee_usd": 6.0,
-        "checkout_total_usd": 25.99
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 25.0,
+        "per_order_fee_usd": 0.0,
+        "checkout_total_usd": 25.0
       },
       "lowest_partner_checkout_offer": {
-        "provider": "healthlabs",
-        "provider_name": "HealthLabs",
-        "cash_price_usd": 35.0,
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 25.0,
         "per_order_fee_usd": 0.0,
-        "checkout_total_usd": 35.0,
-        "order_url": "https://labtestinsight.com/go/hl-vitamin-b12-test?src=api-price-index"
+        "checkout_total_usd": 25.0,
+        "order_url": "https://labtestinsight.com/go/caladx-vitamin-b12-test?src=api-price-index"
       },
       "offers": {
         "testwell": {
@@ -2240,6 +2548,32 @@
           "affiliate_partner": true,
           "order_url": "https://labtestinsight.com/go/rat-vitamin-b12-test?src=api-price-index",
           "note": "advertised per-lab prices: LabCorp $49.00 / Quest $49.00; lower price recorded. +$4.00 per-order service fee excluded (billed separately)."
+        },
+        "justlabs": {
+          "provider_name": "JustLabs",
+          "product_name_as_listed": "Vitamin B12 (Quest)",
+          "cash_price_usd": 8.0,
+          "per_order_fee_usd": 18.0,
+          "checkout_total_usd": 26.0,
+          "date_recorded": "2026-12-06",
+          "source_url": "https://justlabs.health/tests/vitamin-b12",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/jl-vitamin-b12-test?src=api-price-index",
+          "note": ""
+        },
+        "caladx": {
+          "provider_name": "CalaDX",
+          "product_name_as_listed": "Vitamin B12 \u2014 Quest",
+          "cash_price_usd": 25.0,
+          "per_order_fee_usd": 0.0,
+          "checkout_total_usd": 25.0,
+          "date_recorded": "2026-12-16",
+          "source_url": "https://caladx.com/tests/vitamin-b12",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/caladx-vitamin-b12-test?src=api-price-index",
+          "note": ""
         }
       }
     },
@@ -2252,31 +2586,31 @@
       "guide_url": null,
       "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
       "price_range_cash_usd": {
-        "min": 21.99,
+        "min": 9.5,
         "max": 77.0
       },
       "price_range_checkout_usd": {
-        "min": 27.99,
+        "min": 27.5,
         "max": 43.0,
-        "providers_counted": 6,
+        "providers_counted": 7,
         "providers_excluded_fee_unknown": [
           "personalabs"
         ]
       },
       "lowest_checkout_offer": {
-        "provider": "testwell",
-        "provider_name": "TestWell",
-        "cash_price_usd": 21.99,
-        "per_order_fee_usd": 6.0,
-        "checkout_total_usd": 27.99
+        "provider": "justlabs",
+        "provider_name": "JustLabs",
+        "cash_price_usd": 9.5,
+        "per_order_fee_usd": 18.0,
+        "checkout_total_usd": 27.5
       },
       "lowest_partner_checkout_offer": {
-        "provider": "healthlabs",
-        "provider_name": "HealthLabs",
-        "cash_price_usd": 29.0,
-        "per_order_fee_usd": 0.0,
-        "checkout_total_usd": 29.0,
-        "order_url": "https://labtestinsight.com/go/hl-ferritin-test?src=api-price-index"
+        "provider": "justlabs",
+        "provider_name": "JustLabs",
+        "cash_price_usd": 9.5,
+        "per_order_fee_usd": 18.0,
+        "checkout_total_usd": 27.5,
+        "order_url": "https://labtestinsight.com/go/jl-ferritin-test?src=api-price-index"
       },
       "offers": {
         "testwell": {
@@ -2369,6 +2703,19 @@
           "affiliate_partner": true,
           "order_url": "https://labtestinsight.com/go/rat-ferritin-test?src=api-price-index",
           "note": "advertised per-lab prices: LabCorp $39.00 / Quest $39.00; lower price recorded. +$4.00 per-order service fee excluded (billed separately)."
+        },
+        "justlabs": {
+          "provider_name": "JustLabs",
+          "product_name_as_listed": "Ferritin (Quest)",
+          "cash_price_usd": 9.5,
+          "per_order_fee_usd": 18.0,
+          "checkout_total_usd": 27.5,
+          "date_recorded": "2026-12-15",
+          "source_url": "https://justlabs.health/tests/ferritin",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/jl-ferritin-test?src=api-price-index",
+          "note": ""
         }
       }
     },
@@ -2381,31 +2728,31 @@
       "guide_url": null,
       "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
       "price_range_cash_usd": {
-        "min": 23.95,
+        "min": 9.0,
         "max": 82.0
       },
       "price_range_checkout_usd": {
-        "min": 31.99,
+        "min": 27.0,
         "max": 41.0,
-        "providers_counted": 5,
+        "providers_counted": 7,
         "providers_excluded_fee_unknown": [
           "personalabs"
         ]
       },
       "lowest_checkout_offer": {
-        "provider": "testwell",
-        "provider_name": "TestWell",
-        "cash_price_usd": 25.99,
-        "per_order_fee_usd": 6.0,
-        "checkout_total_usd": 31.99
+        "provider": "justlabs",
+        "provider_name": "JustLabs",
+        "cash_price_usd": 9.0,
+        "per_order_fee_usd": 18.0,
+        "checkout_total_usd": 27.0
       },
       "lowest_partner_checkout_offer": {
-        "provider": "ultalabtests",
-        "provider_name": "Ulta Lab Tests",
-        "cash_price_usd": 23.95,
-        "per_order_fee_usd": 12.95,
-        "checkout_total_usd": 36.9,
-        "order_url": "https://labtestinsight.com/go/ulta-iron-tibc?src=api-price-index"
+        "provider": "justlabs",
+        "provider_name": "JustLabs",
+        "cash_price_usd": 9.0,
+        "per_order_fee_usd": 18.0,
+        "checkout_total_usd": 27.0,
+        "order_url": "https://labtestinsight.com/go/jl-iron-tibc?src=api-price-index"
       },
       "offers": {
         "testwell": {
@@ -2485,6 +2832,32 @@
           "affiliate_partner": true,
           "order_url": "https://labtestinsight.com/go/rat-iron-tibc?src=api-price-index",
           "note": "advertised per-lab prices: LabCorp $44.00 / Quest $33.00; lower price recorded. +$4.00 per-order service fee excluded (billed separately)."
+        },
+        "justlabs": {
+          "provider_name": "JustLabs",
+          "product_name_as_listed": "Iron & TIBC (Quest)",
+          "cash_price_usd": 9.0,
+          "per_order_fee_usd": 18.0,
+          "checkout_total_usd": 27.0,
+          "date_recorded": "2026-12-06",
+          "source_url": "https://justlabs.health/tests/iron-total-tibc",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/jl-iron-tibc?src=api-price-index",
+          "note": ""
+        },
+        "caladx": {
+          "provider_name": "CalaDX",
+          "product_name_as_listed": "Iron, TIBC & Ferritin \u2014 Quest",
+          "cash_price_usd": 30.0,
+          "per_order_fee_usd": 0.0,
+          "checkout_total_usd": 30.0,
+          "date_recorded": "2026-12-16",
+          "source_url": "https://caladx.com/tests/iron-tibc-and-ferritin-panel",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/caladx-iron-tibc?src=api-price-index",
+          "note": ""
         }
       }
     },
@@ -2497,31 +2870,31 @@
       "guide_url": "https://labtestinsight.com/guides/crp-test-cost/",
       "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
       "price_range_cash_usd": {
-        "min": 26.99,
+        "min": 13.5,
         "max": 83.0
       },
       "price_range_checkout_usd": {
-        "min": 32.99,
+        "min": 24.0,
         "max": 66.0,
-        "providers_counted": 5,
+        "providers_counted": 7,
         "providers_excluded_fee_unknown": [
           "personalabs"
         ]
       },
       "lowest_checkout_offer": {
-        "provider": "testwell",
-        "provider_name": "TestWell",
-        "cash_price_usd": 26.99,
-        "per_order_fee_usd": 6.0,
-        "checkout_total_usd": 32.99
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 24.0,
+        "per_order_fee_usd": 0.0,
+        "checkout_total_usd": 24.0
       },
       "lowest_partner_checkout_offer": {
-        "provider": "ultalabtests",
-        "provider_name": "Ulta Lab Tests",
-        "cash_price_usd": 36.95,
-        "per_order_fee_usd": 12.95,
-        "checkout_total_usd": 49.9,
-        "order_url": "https://labtestinsight.com/go/ulta-hs-crp?src=api-price-index"
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 24.0,
+        "per_order_fee_usd": 0.0,
+        "checkout_total_usd": 24.0,
+        "order_url": "https://labtestinsight.com/go/caladx-hs-crp?src=api-price-index"
       },
       "offers": {
         "testwell": {
@@ -2601,6 +2974,32 @@
           "affiliate_partner": true,
           "order_url": "https://labtestinsight.com/go/rat-hs-crp?src=api-price-index",
           "note": "advertised per-lab prices: LabCorp $59.00 / Quest $64.00; lower price recorded. +$4.00 per-order service fee excluded (billed separately)."
+        },
+        "justlabs": {
+          "provider_name": "JustLabs",
+          "product_name_as_listed": "hs-CRP (Quest)",
+          "cash_price_usd": 13.5,
+          "per_order_fee_usd": 18.0,
+          "checkout_total_usd": 31.5,
+          "date_recorded": "2026-12-06",
+          "source_url": "https://justlabs.health/tests/hs-crp",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/jl-hs-crp?src=api-price-index",
+          "note": ""
+        },
+        "caladx": {
+          "provider_name": "CalaDX",
+          "product_name_as_listed": "hs-CRP (High-Sensitivity CRP) \u2014 Quest",
+          "cash_price_usd": 24.0,
+          "per_order_fee_usd": 0.0,
+          "checkout_total_usd": 24.0,
+          "date_recorded": "2026-12-16",
+          "source_url": "https://caladx.com/tests/hscrp",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/caladx-hs-crp?src=api-price-index",
+          "note": ""
         }
       }
     },
@@ -2613,31 +3012,31 @@
       "guide_url": null,
       "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
       "price_range_cash_usd": {
-        "min": 23.99,
+        "min": 11.9,
         "max": 87.0
       },
       "price_range_checkout_usd": {
-        "min": 29.99,
+        "min": 27.0,
         "max": 63.0,
-        "providers_counted": 6,
+        "providers_counted": 8,
         "providers_excluded_fee_unknown": [
           "personalabs"
         ]
       },
       "lowest_checkout_offer": {
-        "provider": "testwell",
-        "provider_name": "TestWell",
-        "cash_price_usd": 23.99,
-        "per_order_fee_usd": 6.0,
-        "checkout_total_usd": 29.99
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 27.0,
+        "per_order_fee_usd": 0.0,
+        "checkout_total_usd": 27.0
       },
       "lowest_partner_checkout_offer": {
-        "provider": "ultalabtests",
-        "provider_name": "Ulta Lab Tests",
-        "cash_price_usd": 28.95,
-        "per_order_fee_usd": 12.95,
-        "checkout_total_usd": 41.9,
-        "order_url": "https://labtestinsight.com/go/ulta-psa-test?src=api-price-index"
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 27.0,
+        "per_order_fee_usd": 0.0,
+        "checkout_total_usd": 27.0,
+        "order_url": "https://labtestinsight.com/go/caladx-psa-test?src=api-price-index"
       },
       "offers": {
         "testwell": {
@@ -2730,6 +3129,32 @@
           "affiliate_partner": true,
           "order_url": "https://labtestinsight.com/go/rat-psa-test?src=api-price-index",
           "note": "advertised per-lab prices: LabCorp $59.00 / Quest $59.00; lower price recorded. +$4.00 per-order service fee excluded (billed separately)."
+        },
+        "justlabs": {
+          "provider_name": "JustLabs",
+          "product_name_as_listed": "PSA, Total (Quest)",
+          "cash_price_usd": 11.9,
+          "per_order_fee_usd": 18.0,
+          "checkout_total_usd": 29.9,
+          "date_recorded": "2026-12-06",
+          "source_url": "https://justlabs.health/tests/psa-total",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/jl-psa-test?src=api-price-index",
+          "note": ""
+        },
+        "caladx": {
+          "provider_name": "CalaDX",
+          "product_name_as_listed": "PSA, Total & Free \u2014 Quest",
+          "cash_price_usd": 27.0,
+          "per_order_fee_usd": 0.0,
+          "checkout_total_usd": 27.0,
+          "date_recorded": "2026-12-17",
+          "source_url": "https://caladx.com/tests/psa-free-and-total",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/caladx-psa-test?src=api-price-index",
+          "note": ""
         }
       }
     },
@@ -2748,7 +3173,7 @@
       "price_range_checkout_usd": {
         "min": 72.0,
         "max": 249.0,
-        "providers_counted": 6,
+        "providers_counted": 7,
         "providers_excluded_fee_unknown": [
           "personalabs"
         ]
@@ -2859,6 +3284,19 @@
           "affiliate_partner": true,
           "order_url": "https://labtestinsight.com/go/rat-celiac-panel?src=api-price-index",
           "note": "advertised per-lab prices: LabCorp $159.00 / Quest $279.00; lower price recorded. +$4.00 per-order service fee excluded (billed separately)."
+        },
+        "justlabs": {
+          "provider_name": "JustLabs",
+          "product_name_as_listed": "Celiac Disease Panel 5-Marker (Quest)",
+          "cash_price_usd": 85.0,
+          "per_order_fee_usd": 18.0,
+          "checkout_total_usd": 103.0,
+          "date_recorded": "2026-12-15",
+          "source_url": "https://justlabs.health/tests/celiac-panel",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/jl-celiac-panel?src=api-price-index",
+          "note": ""
         }
       }
     },
@@ -3075,31 +3513,31 @@
       "guide_url": "https://labtestinsight.com/guides/wellness-panels-guide/",
       "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
       "price_range_cash_usd": {
-        "min": 49.0,
+        "min": 28.1,
         "max": 150.0
       },
       "price_range_checkout_usd": {
-        "min": 55.0,
+        "min": 46.1,
         "max": 113.0,
-        "providers_counted": 6,
+        "providers_counted": 7,
         "providers_excluded_fee_unknown": [
           "personalabs"
         ]
       },
       "lowest_checkout_offer": {
-        "provider": "walkinlab",
-        "provider_name": "Walk-In Lab",
-        "cash_price_usd": 49.0,
-        "per_order_fee_usd": 6.0,
-        "checkout_total_usd": 55.0
+        "provider": "justlabs",
+        "provider_name": "JustLabs",
+        "cash_price_usd": 28.1,
+        "per_order_fee_usd": 18.0,
+        "checkout_total_usd": 46.1
       },
       "lowest_partner_checkout_offer": {
-        "provider": "walkinlab",
-        "provider_name": "Walk-In Lab",
-        "cash_price_usd": 49.0,
-        "per_order_fee_usd": 6.0,
-        "checkout_total_usd": 55.0,
-        "order_url": "https://labtestinsight.com/go/walkinlab-wellness-panel?src=api-price-index"
+        "provider": "justlabs",
+        "provider_name": "JustLabs",
+        "cash_price_usd": 28.1,
+        "per_order_fee_usd": 18.0,
+        "checkout_total_usd": 46.1,
+        "order_url": "https://labtestinsight.com/go/jl-wellness-panel?src=api-price-index"
       },
       "offers": {
         "testwell": {
@@ -3192,6 +3630,19 @@
           "affiliate_partner": true,
           "order_url": "https://labtestinsight.com/go/rat-wellness-panel?src=api-price-index",
           "note": "advertised per-lab prices: LabCorp $109.00 / Quest $134.00; lower price recorded. +$4.00 per-order service fee excluded (billed separately)."
+        },
+        "justlabs": {
+          "provider_name": "JustLabs",
+          "product_name_as_listed": "Basic Wellness Panel (CBC+CMP+Lipid+TSH, Quest)",
+          "cash_price_usd": 28.1,
+          "per_order_fee_usd": 18.0,
+          "checkout_total_usd": 46.1,
+          "date_recorded": "2026-12-18",
+          "source_url": "https://justlabs.health/tests/panel/panel-wellness-basic",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/jl-wellness-panel?src=api-price-index",
+          "note": ""
         }
       }
     },
@@ -4252,29 +4703,29 @@
       "guide_url": "https://labtestinsight.com/guides/at-home-cortisol-test/",
       "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
       "price_range_cash_usd": {
-        "min": 28.95,
+        "min": 23.0,
         "max": 109.0
       },
       "price_range_checkout_usd": {
-        "min": 41.9,
+        "min": 23.0,
         "max": 109.0,
-        "providers_counted": 3,
+        "providers_counted": 4,
         "providers_excluded_fee_unknown": []
       },
       "lowest_checkout_offer": {
-        "provider": "ultalabtests",
-        "provider_name": "Ulta Lab Tests",
-        "cash_price_usd": 28.95,
-        "per_order_fee_usd": 12.95,
-        "checkout_total_usd": 41.9
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 23.0,
+        "per_order_fee_usd": 0.0,
+        "checkout_total_usd": 23.0
       },
       "lowest_partner_checkout_offer": {
-        "provider": "ultalabtests",
-        "provider_name": "Ulta Lab Tests",
-        "cash_price_usd": 28.95,
-        "per_order_fee_usd": 12.95,
-        "checkout_total_usd": 41.9,
-        "order_url": "https://labtestinsight.com/go/ulta-cortisol-am?src=api-price-index"
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 23.0,
+        "per_order_fee_usd": 0.0,
+        "checkout_total_usd": 23.0,
+        "order_url": "https://labtestinsight.com/go/caladx-cortisol?src=api-price-index"
       },
       "offers": {
         "ultalabtests": {
@@ -4315,6 +4766,19 @@
           "affiliate_partner": true,
           "order_url": "https://labtestinsight.com/go/hl-cortisol-test?src=api-price-index",
           "note": "HealthLabs also offers an AM + PM Cortisol pair for $129.00 ($0 fee)."
+        },
+        "caladx": {
+          "provider_name": "CalaDX",
+          "product_name_as_listed": "Morning Cortisol \u2014 Quest",
+          "cash_price_usd": 23.0,
+          "per_order_fee_usd": 0.0,
+          "checkout_total_usd": 23.0,
+          "date_recorded": "2026-12-18",
+          "source_url": "https://caladx.com/tests/cortisol",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/caladx-cortisol?src=api-price-index",
+          "note": "$0 draw fee; Quest draw (48 states + DC)."
         }
       }
     },
@@ -4625,18 +5089,18 @@
       "slug": "estradiol-e2",
       "name": "Estradiol (E2) Blood Test",
       "dataset_tier": "specialty_cost_guide",
-      "canonical_url": "https://labtestinsight.com/guides/trt-blood-test-cost/",
+      "canonical_url": "https://labtestinsight.com/guides/estradiol-test-cost/",
       "price_index_url": null,
-      "guide_url": "https://labtestinsight.com/guides/trt-blood-test-cost/",
+      "guide_url": "https://labtestinsight.com/guides/estradiol-test-cost/",
       "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
       "price_range_cash_usd": {
-        "min": 20.0,
+        "min": 14.5,
         "max": 99.0
       },
       "price_range_checkout_usd": {
         "min": 30.0,
         "max": 99.0,
-        "providers_counted": 5,
+        "providers_counted": 6,
         "providers_excluded_fee_unknown": []
       },
       "lowest_checkout_offer": {
@@ -4647,12 +5111,12 @@
         "checkout_total_usd": 30.0
       },
       "lowest_partner_checkout_offer": {
-        "provider": "ultalabtests",
-        "provider_name": "Ulta Lab Tests",
-        "cash_price_usd": 30.95,
-        "per_order_fee_usd": 12.95,
-        "checkout_total_usd": 43.9,
-        "order_url": "https://labtestinsight.com/go/ulta-estradiol?src=api-price-index"
+        "provider": "justlabs",
+        "provider_name": "JustLabs",
+        "cash_price_usd": 14.5,
+        "per_order_fee_usd": 18.0,
+        "checkout_total_usd": 32.5,
+        "order_url": "https://labtestinsight.com/go/jl-estradiol?src=api-price-index"
       },
       "offers": {
         "marekdiagnostics": {
@@ -4719,6 +5183,19 @@
           "affiliate_partner": true,
           "order_url": "https://labtestinsight.com/go/hl-estradiol?src=api-price-index",
           "note": "HealthLabs also bundles ultrasensitive estradiol inside its $199 TRT Maintenance Panel."
+        },
+        "justlabs": {
+          "provider_name": "JustLabs",
+          "product_name_as_listed": "Estradiol (E2) Blood Test \u2014 Quest",
+          "cash_price_usd": 14.5,
+          "per_order_fee_usd": 18.0,
+          "checkout_total_usd": 32.5,
+          "date_recorded": "2026-12-18",
+          "source_url": "https://justlabs.health/tests/estradiol",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/jl-estradiol?src=api-price-index",
+          "note": "Quest Diagnostics draw; $18 flat per-order fee (46 states; excl. NY, NJ, RI, HI)."
         }
       }
     },
@@ -4750,12 +5227,12 @@
         "checkout_total_usd": 32.99
       },
       "lowest_partner_checkout_offer": {
-        "provider": "walkinlab",
-        "provider_name": "Walk-In Lab",
-        "cash_price_usd": 45.0,
-        "per_order_fee_usd": 6.0,
-        "checkout_total_usd": 51.0,
-        "order_url": "https://labtestinsight.com/go/walkinlab-hcg-quantitative?src=api-price-index"
+        "provider": "justlabs",
+        "provider_name": "JustLabs",
+        "cash_price_usd": 15.0,
+        "per_order_fee_usd": 18.0,
+        "checkout_total_usd": 33.0,
+        "order_url": "https://labtestinsight.com/go/justlabs?src=api-price-index"
       },
       "offers": {
         "ownyourlabs": {
@@ -4793,8 +5270,8 @@
           "date_recorded": "2026-11-20",
           "source_url": "https://www.test-well.com/api/price-index.csv",
           "source_type": "testwell_comparison_feed",
-          "affiliate_partner": false,
-          "order_url": null,
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/justlabs?src=api-price-index",
           "note": "Price and $18.00 order fee read via TestWell comparison feed."
         },
         "jasonhealth": {
@@ -4890,12 +5367,12 @@
         "checkout_total_usd": 29.0
       },
       "lowest_partner_checkout_offer": {
-        "provider": "healthlabs",
-        "provider_name": "HealthLabs",
-        "cash_price_usd": 59.0,
-        "per_order_fee_usd": 0.0,
-        "checkout_total_usd": 59.0,
-        "order_url": "https://labtestinsight.com/go/hl-ana-test?src=api-price-index"
+        "provider": "justlabs",
+        "provider_name": "JustLabs",
+        "cash_price_usd": 11.0,
+        "per_order_fee_usd": 18.0,
+        "checkout_total_usd": 29.0,
+        "order_url": "https://labtestinsight.com/go/justlabs?src=api-price-index"
       },
       "offers": {
         "justlabs": {
@@ -4907,8 +5384,8 @@
           "date_recorded": "2026-11-20",
           "source_url": "https://www.test-well.com/api/price-index.csv",
           "source_type": "testwell_comparison_feed",
-          "affiliate_partner": false,
-          "order_url": null,
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/justlabs?src=api-price-index",
           "note": "Price and $18.00 order fee read via TestWell comparison feed."
         },
         "jasonhealth": {
@@ -4993,12 +5470,12 @@
         "checkout_total_usd": 30.99
       },
       "lowest_partner_checkout_offer": {
-        "provider": "healthlabs",
-        "provider_name": "HealthLabs",
-        "cash_price_usd": 49.0,
-        "per_order_fee_usd": 0.0,
-        "checkout_total_usd": 49.0,
-        "order_url": "https://labtestinsight.com/go/hl-blood-type?src=api-price-index"
+        "provider": "justlabs",
+        "provider_name": "JustLabs",
+        "cash_price_usd": 13.0,
+        "per_order_fee_usd": 18.0,
+        "checkout_total_usd": 31.0,
+        "order_url": "https://labtestinsight.com/go/justlabs?src=api-price-index"
       },
       "offers": {
         "testwell": {
@@ -5023,8 +5500,8 @@
           "date_recorded": "2026-11-20",
           "source_url": "https://www.test-well.com/api/price-index.csv",
           "source_type": "testwell_comparison_feed",
-          "affiliate_partner": false,
-          "order_url": null,
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/justlabs?src=api-price-index",
           "note": "Price and $18.00 order fee read via TestWell comparison feed."
         },
         "jasonhealth": {
@@ -5116,29 +5593,29 @@
       "guide_url": "https://labtestinsight.com/guides/apob-test-cost/",
       "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
       "price_range_cash_usd": {
-        "min": 59.0,
+        "min": 27.0,
         "max": 69.0
       },
       "price_range_checkout_usd": {
-        "min": 59.0,
+        "min": 27.0,
         "max": 69.0,
-        "providers_counted": 4,
+        "providers_counted": 5,
         "providers_excluded_fee_unknown": []
       },
       "lowest_checkout_offer": {
-        "provider": "healthlabs",
-        "provider_name": "HealthLabs",
-        "cash_price_usd": 59.0,
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 27.0,
         "per_order_fee_usd": 0.0,
-        "checkout_total_usd": 59.0
+        "checkout_total_usd": 27.0
       },
       "lowest_partner_checkout_offer": {
-        "provider": "healthlabs",
-        "provider_name": "HealthLabs",
-        "cash_price_usd": 59.0,
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 27.0,
         "per_order_fee_usd": 0.0,
-        "checkout_total_usd": 59.0,
-        "order_url": "https://labtestinsight.com/go/hl-apob?src=api-price-index"
+        "checkout_total_usd": 27.0,
+        "order_url": "https://labtestinsight.com/go/caladx-apob?src=api-price-index"
       },
       "offers": {
         "healthlabs": {
@@ -5192,6 +5669,19 @@
           "affiliate_partner": false,
           "order_url": null,
           "note": "Labcorp draw."
+        },
+        "caladx": {
+          "provider_name": "CalaDX",
+          "product_name_as_listed": "Apolipoprotein B (ApoB) \u2014 Quest",
+          "cash_price_usd": 27.0,
+          "per_order_fee_usd": 0.0,
+          "checkout_total_usd": 27.0,
+          "date_recorded": "2026-12-17",
+          "source_url": "https://caladx.com/tests/apob",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/caladx-apob?src=api-price-index",
+          "note": "$0 draw fee ($37 Labcorp). 48 states + DC (excl. HI, RI)."
         }
       }
     },
@@ -5204,29 +5694,29 @@
       "guide_url": "https://labtestinsight.com/guides/lipoprotein-a-test-cost/",
       "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
       "price_range_cash_usd": {
-        "min": 45.0,
+        "min": 35.0,
         "max": 49.0
       },
       "price_range_checkout_usd": {
-        "min": 49.0,
+        "min": 35.0,
         "max": 55.0,
-        "providers_counted": 5,
+        "providers_counted": 6,
         "providers_excluded_fee_unknown": []
       },
       "lowest_checkout_offer": {
-        "provider": "healthlabs",
-        "provider_name": "HealthLabs",
-        "cash_price_usd": 49.0,
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 35.0,
         "per_order_fee_usd": 0.0,
-        "checkout_total_usd": 49.0
+        "checkout_total_usd": 35.0
       },
       "lowest_partner_checkout_offer": {
-        "provider": "healthlabs",
-        "provider_name": "HealthLabs",
-        "cash_price_usd": 49.0,
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 35.0,
         "per_order_fee_usd": 0.0,
-        "checkout_total_usd": 49.0,
-        "order_url": "https://labtestinsight.com/go/hl-lpa?src=api-price-index"
+        "checkout_total_usd": 35.0,
+        "order_url": "https://labtestinsight.com/go/caladx-lpa?src=api-price-index"
       },
       "offers": {
         "healthlabs": {
@@ -5293,6 +5783,19 @@
           "affiliate_partner": false,
           "order_url": null,
           "note": "Labcorp draw."
+        },
+        "caladx": {
+          "provider_name": "CalaDX",
+          "product_name_as_listed": "Lipoprotein(a) \u2014 Quest",
+          "cash_price_usd": 35.0,
+          "per_order_fee_usd": 0.0,
+          "checkout_total_usd": 35.0,
+          "date_recorded": "2026-12-17",
+          "source_url": "https://caladx.com/tests/lpa",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/caladx-lpa?src=api-price-index",
+          "note": "$0 draw fee ($30 Labcorp, $25 BioReference in NY/NJ). 48 states + DC."
         }
       }
     },
@@ -5305,29 +5808,29 @@
       "guide_url": "https://labtestinsight.com/guides/progesterone-test-cost/",
       "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
       "price_range_cash_usd": {
-        "min": 45.0,
+        "min": 24.0,
         "max": 89.0
       },
       "price_range_checkout_usd": {
-        "min": 45.0,
+        "min": 24.0,
         "max": 89.0,
-        "providers_counted": 3,
+        "providers_counted": 4,
         "providers_excluded_fee_unknown": []
       },
       "lowest_checkout_offer": {
-        "provider": "healthlabs",
-        "provider_name": "HealthLabs",
-        "cash_price_usd": 45.0,
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 24.0,
         "per_order_fee_usd": 0.0,
-        "checkout_total_usd": 45.0
+        "checkout_total_usd": 24.0
       },
       "lowest_partner_checkout_offer": {
-        "provider": "healthlabs",
-        "provider_name": "HealthLabs",
-        "cash_price_usd": 45.0,
+        "provider": "caladx",
+        "provider_name": "CalaDX",
+        "cash_price_usd": 24.0,
         "per_order_fee_usd": 0.0,
-        "checkout_total_usd": 45.0,
-        "order_url": "https://labtestinsight.com/go/hl-progesterone-test?src=api-price-index"
+        "checkout_total_usd": 24.0,
+        "order_url": "https://labtestinsight.com/go/caladx-progesterone?src=api-price-index"
       },
       "offers": {
         "healthlabs": {
@@ -5368,6 +5871,19 @@
           "affiliate_partner": false,
           "order_url": null,
           "note": "Labcorp draw."
+        },
+        "caladx": {
+          "provider_name": "CalaDX",
+          "product_name_as_listed": "Progesterone \u2014 Quest",
+          "cash_price_usd": 24.0,
+          "per_order_fee_usd": 0.0,
+          "checkout_total_usd": 24.0,
+          "date_recorded": "2026-12-18",
+          "source_url": "https://caladx.com/tests/progesterone",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/caladx-progesterone?src=api-price-index",
+          "note": "$0 draw fee; Quest draw (48 states + DC)."
         }
       }
     },
@@ -5474,12 +5990,12 @@
         "checkout_total_usd": 30.45
       },
       "lowest_partner_checkout_offer": {
-        "provider": "walkinlab",
-        "provider_name": "Walk-In Lab",
-        "cash_price_usd": 59.0,
-        "per_order_fee_usd": 6.0,
-        "checkout_total_usd": 65.0,
-        "order_url": "https://labtestinsight.com/go/walkinlab-homocysteine-cardio-iq?src=api-price-index"
+        "provider": "justlabs",
+        "provider_name": "JustLabs",
+        "cash_price_usd": 23.0,
+        "per_order_fee_usd": 18.0,
+        "checkout_total_usd": 41.0,
+        "order_url": "https://labtestinsight.com/go/justlabs?src=api-price-index"
       },
       "offers": {
         "marekdiagnostics": {
@@ -5517,8 +6033,8 @@
           "date_recorded": "2026-11-20",
           "source_url": "https://www.test-well.com/api/price-index.csv",
           "source_type": "testwell_comparison_feed",
-          "affiliate_partner": false,
-          "order_url": null,
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/justlabs?src=api-price-index",
           "note": "Price and $18.00 order fee read via TestWell comparison feed."
         },
         "jasonhealth": {
@@ -5963,12 +6479,12 @@
         "checkout_total_usd": 65.99
       },
       "lowest_partner_checkout_offer": {
-        "provider": "healthlabs",
-        "provider_name": "HealthLabs",
-        "cash_price_usd": 90.0,
-        "per_order_fee_usd": 0.0,
-        "checkout_total_usd": 90.0,
-        "order_url": "https://labtestinsight.com/go/hl-fit-test?src=api-price-index"
+        "provider": "justlabs",
+        "provider_name": "JustLabs",
+        "cash_price_usd": 61.0,
+        "per_order_fee_usd": 18.0,
+        "checkout_total_usd": 79.0,
+        "order_url": "https://labtestinsight.com/go/justlabs?src=api-price-index"
       },
       "offers": {
         "testwell": {
@@ -5993,8 +6509,8 @@
           "date_recorded": "2026-11-20",
           "source_url": "https://www.test-well.com/api/price-index.csv",
           "source_type": "testwell_comparison_feed",
-          "affiliate_partner": false,
-          "order_url": null,
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/justlabs?src=api-price-index",
           "note": "Price and $18.00 order fee read via TestWell comparison feed."
         },
         "healthlabs": {
@@ -6296,6 +6812,156 @@
           "affiliate_partner": true,
           "order_url": "https://labtestinsight.com/go/hl-sickle-cell?src=api-price-index",
           "note": "No per-order fee; 4,500+ Quest & Labcorp sites."
+        }
+      }
+    },
+    "estradiol-ultrasensitive": {
+      "slug": "estradiol-ultrasensitive",
+      "name": "Estradiol (E2), Ultrasensitive (LC/MS-MS)",
+      "dataset_tier": "specialty_cost_guide",
+      "canonical_url": "https://labtestinsight.com/guides/estradiol-test-cost/",
+      "price_index_url": null,
+      "guide_url": "https://labtestinsight.com/guides/estradiol-test-cost/",
+      "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
+      "price_range_cash_usd": {
+        "min": 29.0,
+        "max": 99.0
+      },
+      "price_range_checkout_usd": {
+        "min": 47.0,
+        "max": 99.0,
+        "providers_counted": 5,
+        "providers_excluded_fee_unknown": []
+      },
+      "lowest_checkout_offer": {
+        "provider": "justlabs",
+        "provider_name": "JustLabs",
+        "cash_price_usd": 29.0,
+        "per_order_fee_usd": 18.0,
+        "checkout_total_usd": 47.0
+      },
+      "lowest_partner_checkout_offer": {
+        "provider": "justlabs",
+        "provider_name": "JustLabs",
+        "cash_price_usd": 29.0,
+        "per_order_fee_usd": 18.0,
+        "checkout_total_usd": 47.0,
+        "order_url": "https://labtestinsight.com/go/jl-estradiol-ultrasensitive?src=api-price-index"
+      },
+      "offers": {
+        "caladx": {
+          "provider_name": "CalaDX",
+          "product_name_as_listed": "Estradiol, Ultrasensitive (LC/MS) \u2014 Quest",
+          "cash_price_usd": 51.0,
+          "per_order_fee_usd": 0.0,
+          "checkout_total_usd": 51.0,
+          "date_recorded": "2026-12-18",
+          "source_url": "https://caladx.com/tests/estradiol-sensitive",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/caladx-estradiol-sensitive?src=api-price-index",
+          "note": "$51 Quest / $45 Labcorp / $52 BioReference (NY/NJ); $0 draw fee."
+        },
+        "justlabs": {
+          "provider_name": "JustLabs",
+          "product_name_as_listed": "Estradiol Ultrasensitive LC/MS \u2014 Quest",
+          "cash_price_usd": 29.0,
+          "per_order_fee_usd": 18.0,
+          "checkout_total_usd": 47.0,
+          "date_recorded": "2026-12-18",
+          "source_url": "https://justlabs.health/tests/estradiol-ultrasensitive",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/jl-estradiol-ultrasensitive?src=api-price-index",
+          "note": "Quest Diagnostics draw; $18 flat per-order fee (46 states)."
+        },
+        "testwell": {
+          "provider_name": "TestWell",
+          "product_name_as_listed": "Estradiol (E2), Ultrasensitive (LC/MS)",
+          "cash_price_usd": 49.99,
+          "per_order_fee_usd": 6.0,
+          "checkout_total_usd": 55.99,
+          "date_recorded": "2026-12-18",
+          "source_url": "https://www.test-well.com/api/price-index.csv",
+          "source_type": "provider_price_feed",
+          "affiliate_partner": false,
+          "order_url": null,
+          "note": "Quest/Labcorp draw (+$6 lab fee)."
+        },
+        "walkinlab": {
+          "provider_name": "Walk-In Lab",
+          "product_name_as_listed": "Estradiol (E2) Blood Test, Sensitive, LC/MS-MS",
+          "cash_price_usd": 85.0,
+          "per_order_fee_usd": 6.0,
+          "checkout_total_usd": 91.0,
+          "date_recorded": "2026-12-18",
+          "source_url": "https://www.walkinlab.com/products/view/estradiol-e2-sensitive-blood-test",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/walkinlab-estradiol-sensitive?src=api-price-index",
+          "note": "Quest or Labcorp draw (+$6 physician fee)."
+        },
+        "healthlabs": {
+          "provider_name": "HealthLabs",
+          "product_name_as_listed": "Estradiol Ultrasensitive Test (Low-Level E2)",
+          "cash_price_usd": 99.0,
+          "per_order_fee_usd": 0.0,
+          "checkout_total_usd": 99.0,
+          "date_recorded": "2026-12-18",
+          "source_url": "https://www.healthlabs.com/estradiol-sensitive-testing",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/hl-estradiol-sensitive?src=api-price-index",
+          "note": "Quest or Labcorp draw ($0 order fee)."
+        }
+      }
+    },
+    "spectracell-micronutrient": {
+      "slug": "spectracell-micronutrient",
+      "name": "SpectraCell Micronutrient Test (31 Intracellular Nutrients)",
+      "dataset_tier": "specialty_cost_guide",
+      "canonical_url": "https://labtestinsight.com/guides/spectracell-micronutrient-test-cost/",
+      "price_index_url": null,
+      "guide_url": "https://labtestinsight.com/guides/spectracell-micronutrient-test-cost/",
+      "calculator_url": "https://labtestinsight.com/tools/lab-cart-calculator/",
+      "price_range_cash_usd": {
+        "min": 519.0,
+        "max": 519.0
+      },
+      "price_range_checkout_usd": {
+        "min": 525.0,
+        "max": 525.0,
+        "providers_counted": 1,
+        "providers_excluded_fee_unknown": []
+      },
+      "lowest_checkout_offer": {
+        "provider": "walkinlab",
+        "provider_name": "Walk-In Lab",
+        "cash_price_usd": 519.0,
+        "per_order_fee_usd": 6.0,
+        "checkout_total_usd": 525.0
+      },
+      "lowest_partner_checkout_offer": {
+        "provider": "walkinlab",
+        "provider_name": "Walk-In Lab",
+        "cash_price_usd": 519.0,
+        "per_order_fee_usd": 6.0,
+        "checkout_total_usd": 525.0,
+        "order_url": "https://labtestinsight.com/go/walkinlab-spectracell?src=api-price-index"
+      },
+      "offers": {
+        "walkinlab": {
+          "provider_name": "Walk-In Lab",
+          "product_name_as_listed": "MicroNutrient, Blood - SpectraCell Test Kit",
+          "cash_price_usd": 519.0,
+          "per_order_fee_usd": 6.0,
+          "checkout_total_usd": 525.0,
+          "date_recorded": "2026-12-18",
+          "source_url": "https://www.walkinlab.com/products/view/micronutrient-blood-spectracell-test-kit",
+          "source_type": "provider_page",
+          "affiliate_partner": true,
+          "order_url": "https://labtestinsight.com/go/walkinlab-spectracell?src=api-price-index",
+          "note": "$24 below SpectraCell direct ($549); separate blood draw fee may apply."
         }
       }
     }

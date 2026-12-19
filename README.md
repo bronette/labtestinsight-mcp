@@ -1,4 +1,6 @@
 # LabTestInsight MCP Server (`labtestinsight-mcp`)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-bronette-labtestinsight-mcp-3045a337/badge.svg)](https://www.tensorblock.co/mcp/servers/github-bronette-labtestinsight-mcp-3045a337)
+
 
 [![LabTestInsight MCP server](https://glama.ai/mcp/servers/bronette/labtestinsight-mcp/badges/score.svg)](https://glama.ai/mcp/servers/bronette/labtestinsight-mcp)
 
